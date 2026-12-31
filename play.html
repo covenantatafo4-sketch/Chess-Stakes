@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stakesmate Practice</title>
+<style>body{margin:0;background:#0d211d;color:#f4efe1;font:16px system-ui,sans-serif}main{max-width:480px;margin:auto;padding:12px}a{color:#e0ab46}select,#new{font:inherit;padding:12px;border-radius:10px;border:0;margin:4px 0}#new{background:#e0ab46;font-weight:700}button{transition:transform .1s;touch-action:manipulation}button:active{transform:scale(.95)}</style></head><body><main>
+<p><a href="/">Back to lobby</a></p><h2>Free practice</h2><select id="type" aria-label="Game"></select> <button id="new">New game</button><p id="info"></p><div id="board"></div></main>
+<script src="games.js"></script><script>
+const $=i=>document.getElementById(i);let s,run=0;
+for(const[k,t]of Object.entries(Games))if(t.name)$('type').add(new Option(t.name,k));
+function draw(){const type=$('type').value,t=Games[type],r=t.result(s),g=run;
+  $('info').textContent=r===undefined?(s.turn?'Computer is thinking':'Your turn'):r===null?'Draw':r?'Computer wins':'You win';
+  Games.render($('board'),type,t.view(s,0),r===undefined&&!s.turn?t.moves(s):[],0,m=>{t.play(s,m);draw()});
+  if(r===undefined&&s.turn)setTimeout(()=>{if(g===run){t.play(s,Games.bot(type,s));draw()}},600)}
+function fresh(){run++;s=Games[$('type').value].start();draw()}
+$('new').onclick=$('type').onchange=fresh;fresh();
+</script></body></html>
